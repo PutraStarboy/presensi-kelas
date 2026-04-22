@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Presensi QR</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  text-align: center;
+  color: white;
+}
+
+.container {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  margin: 100px auto;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #4facfe;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #007bff;
+}
+
+#status {
+  margin-top: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Presensi Kelas</h2>
+
+<div class="container">
+  <input type="text" id="nama" placeholder="Nama" required>
+  <input type="text" id="kelas" placeholder="Kelas" required>
+
+  <button onclick="kirim()">Kirim</button>
+
+  <p id="status"></p>
+</div>
+
+<script>
+const url = "PASTE_LINK_APPS_SCRIPT_DISINI";
+
+function kirim() {
+  let nama = document.getElementById("nama").value;
+  let kelas = document.getElementById("kelas").value;
+
+  if (!nama || !kelas) {
+    document.getElementById("status").innerText = "Isi semua data!";
+    return;
+  }
+
+  fetch(url, {
+    method: "POST",
+    body: new URLSearchParams({
+      nama: nama,
+      kelas: kelas
+    })
+  })
+  .then(res => {
+    document.getElementById("status").innerText = "✅ Presensi berhasil!";
+  })
+  .catch(err => {
+    document.getElementById("status").innerText = "❌ Error!";
+  });
+}
+</script>
+
+</body>
+</html>
